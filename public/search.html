@@ -9,55 +9,37 @@
 </head>
 <body>
 <div id="nav"></div>
-
 <form class="searchbar" id="searchForm" style="margin-top:14px">
   <input id="q" type="text" placeholder="動画を検索..." />
   <button type="submit">検索</button>
 </form>
-
 <main>
-  <h2 class="section-title" id="title">結果</h2>
-  <div id="results" class="grid"><div class="loading">読み込み中...</div></div>
+  <h2 class="section-title" id="title">検索</h2>
+  <div id="results" class="grid"></div>
 </main>
-
 <script>
-  const type = qs('type');
+  document.getElementById('nav').innerHTML = renderNav('');
   const q = qs('q');
-  const activeTab = type === 'trending' ? 'trending' : type === 'history' ? 'history' : type === 'subs' ? 'subs' : '';
-  document.getElementById('nav').innerHTML = renderNav(activeTab);
-
   const titleEl = document.getElementById('title');
   const root = document.getElementById('results');
 
   document.getElementById('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const v = document.getElementById('q').value.trim();
-    if (v) location.href = '/search.html?q=' + encodeURIComponent(v);
+    if (v) location.href = '/search?q=' + encodeURIComponent(v);
   });
 
   function render(list) {
-    if (!Array.isArray(list) || list.length === 0) {
-      root.innerHTML = '<div class="empty">何もありません</div>';
-      return;
-    }
+    if (!Array.isArray(list) || list.length === 0) { root.innerHTML = '<div class="empty">何もありません</div>'; return; }
     root.innerHTML = list.map(videoCard).join('');
   }
 
-  if (type === 'trending') {
-    titleEl.textContent = 'トレンド';
-    fetch('/api/trending').then(r => r.json()).then(render).catch(() => render([]));
-  } else if (type === 'history') {
-    titleEl.textContent = '履歴';
-    render(getHistory());
-  } else if (type === 'subs') {
-    titleEl.textContent = '登録チャンネル';
-    root.innerHTML = '<div class="empty">登録チャンネル機能は近日対応</div>';
-  } else if (q) {
+  if (q) {
     titleEl.textContent = `「${q}」の検索結果`;
     document.getElementById('q').value = q;
+    root.innerHTML = '<div class="loading">読み込み中...</div>';
     fetch('/api/search?q=' + encodeURIComponent(q)).then(r => r.json()).then(render).catch(() => render([]));
   } else {
-    titleEl.textContent = '検索';
     root.innerHTML = '<div class="empty">キーワードを入力してください</div>';
   }
 </script>

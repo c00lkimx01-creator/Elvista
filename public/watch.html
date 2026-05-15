@@ -10,19 +10,17 @@
 <body>
 <div id="nav"></div>
 <div class="watch-wrap">
-  <button class="back-btn" onclick="history.length>1?history.back():location.href='/home.html'">← 戻る</button>
+  <button class="back-btn" onclick="history.length>1?history.back():location.href='/home'">← 戻る</button>
   <div class="player">
     <video id="player" controls autoplay playsinline></video>
   </div>
   <div class="video-title" id="vtitle">読み込み中...</div>
   <div class="video-author" id="vauthor"></div>
 </div>
-
 <script>
   document.getElementById('nav').innerHTML = renderNav('home');
   const id = qs('v');
-  if (!id) location.href = '/home.html';
-
+  if (!id) location.href = '/home';
   const player = document.getElementById('player');
   player.src = `https://nkys-yt-dlp5.onrender.com/api/video/${encodeURIComponent(id)}`;
 
@@ -31,9 +29,7 @@
     document.getElementById('vauthor').textContent = v.author || '';
     document.title = (v.title || 'Watch') + ' — Elvista';
     pushHistory({ videoId: id, title: v.title, author: v.author, videoThumbnails: v.videoThumbnails });
-  }).catch(() => {
-    document.getElementById('vtitle').textContent = '動画情報を取得できませんでした';
-  });
+  }).catch(() => { document.getElementById('vtitle').textContent = '動画情報を取得できませんでした'; });
 </script>
 </body>
 </html>

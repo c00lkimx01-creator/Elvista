@@ -19,7 +19,7 @@
   const list = getSubs();
   const root = document.getElementById('results');
   root.innerHTML = list.length ? list.map(s => `
-    <div class="card" onclick="location.href='/search.html?q=${encodeURIComponent(s.author)}'">
+    <div class="card" onclick="location.href='/search?q=${encodeURIComponent(s.author)}'">
       <div class="meta"><div class="title">${escapeHtml(s.author)}</div><div class="author">登録チャンネル</div></div>
     </div>`).join('') : '<div class="empty">まだ登録チャンネルはありません</div>';
 </script>

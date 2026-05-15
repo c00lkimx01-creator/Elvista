@@ -24,12 +24,12 @@
     const pw = document.getElementById('pw').value;
     if (pw === 'elvips') {
       localStorage.setItem('elvista_auth', '1');
-      location.href = '/home.html';
+      location.href = '/home';
     } else {
       err.textContent = 'パスワードが違います';
     }
   });
-  if (localStorage.getItem('elvista_auth') === '1') location.href = '/home.html';
+  if (localStorage.getItem('elvista_auth') === '1') location.href = '/home';
 </script>
 </body>
 </html>

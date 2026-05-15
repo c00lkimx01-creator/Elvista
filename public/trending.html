@@ -22,7 +22,7 @@
   document.getElementById('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const v = document.getElementById('q').value.trim();
-    if (v) location.href = '/search.html?q=' + encodeURIComponent(v);
+    if (v) location.href = '/search?q=' + encodeURIComponent(v);
   });
   fetch('/api/trending').then(r => r.json()).then(list => {
     const root = document.getElementById('results');

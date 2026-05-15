@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elvista — メニュー</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div id="nav"></div>
+<section class="hero">
+  <div class="glow" id="welcome">welcome to Elvista</div>
+  <div class="sub">youtube視聴サービスサイト</div>
+</section>
+<main>
+  <h2 class="section-title">メニュー</h2>
+  <div class="menu-grid">
+    <a class="menu-item" href="/home"><div class="ic">🏠</div><div class="lbl">ホーム</div></a>
+    <a class="menu-item" href="/trending"><div class="ic">🔥</div><div class="lbl">トレンド</div></a>
+    <a class="menu-item" href="/search"><div class="ic">🔎</div><div class="lbl">検索</div></a>
+    <a class="menu-item" href="/history"><div class="ic">🕘</div><div class="lbl">履歴</div></a>
+    <a class="menu-item" href="/subscriptions"><div class="ic">⭐</div><div class="lbl">登録チャンネル</div></a>
+    <a class="menu-item" href="#" onclick="localStorage.removeItem('elvista_auth');location.href='/login';return false;"><div class="ic">🚪</div><div class="lbl">ログアウト</div></a>
+  </div>
+</main>
+<script>
+  document.getElementById('nav').innerHTML = renderNav('menu');
+  const welcome = document.getElementById('welcome');
+  const messages = ['welcome to Elvista', 'Elvistaへようこそ'];
+  let i = 0;
+  setInterval(() => {
+    welcome.style.opacity = '0';
+    setTimeout(() => { i = (i + 1) % messages.length; welcome.textContent = messages[i]; welcome.style.opacity = '1'; }, 300);
+  }, 2000);
+</script>
+</body>
+</html>
