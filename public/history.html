@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elvista — 履歴</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div id="nav"></div>
+<form class="searchbar" id="searchForm" style="margin-top:14px">
+  <input id="q" type="text" placeholder="動画を検索..." />
+  <button type="submit">検索</button>
+</form>
+<main>
+  <h2 class="section-title">履歴 <button id="clear" class="back-btn" style="margin-left:10px;font-size:12px">クリア</button></h2>
+  <div id="results" class="grid"></div>
+</main>
+<script>
+  document.getElementById('nav').innerHTML = renderNav('history');
+  document.getElementById('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = document.getElementById('q').value.trim();
+    if (v) location.href = '/search.html?q=' + encodeURIComponent(v);
+  });
+  function render() {
+    const list = getHistory();
+    const root = document.getElementById('results');
+    root.innerHTML = list.length ? list.map(videoCard).join('') : '<div class="empty">履歴はありません</div>';
+  }
+  document.getElementById('clear').addEventListener('click', () => {
+    if (confirm('履歴を削除しますか？')) { localStorage.removeItem('elvista_history'); render(); }
+  });
+  render();
+</script>
+</body>
+</html>

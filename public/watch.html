@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elvista — Watch</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div id="nav"></div>
+<div class="watch-wrap">
+  <button class="back-btn" onclick="history.length>1?history.back():location.href='/home.html'">← 戻る</button>
+  <div class="player">
+    <video id="player" controls autoplay playsinline></video>
+  </div>
+  <div class="video-title" id="vtitle">読み込み中...</div>
+  <div class="video-author" id="vauthor"></div>
+</div>
+
+<script>
+  document.getElementById('nav').innerHTML = renderNav('home');
+  const id = qs('v');
+  if (!id) location.href = '/home.html';
+
+  const player = document.getElementById('player');
+  player.src = `https://nkys-yt-dlp5.onrender.com/api/video/${encodeURIComponent(id)}`;
+
+  fetch('/api/video/' + encodeURIComponent(id)).then(r => r.json()).then(v => {
+    document.getElementById('vtitle').textContent = v.title || '';
+    document.getElementById('vauthor').textContent = v.author || '';
+    document.title = (v.title || 'Watch') + ' — Elvista';
+    pushHistory({ videoId: id, title: v.title, author: v.author, videoThumbnails: v.videoThumbnails });
+  }).catch(() => {
+    document.getElementById('vtitle').textContent = '動画情報を取得できませんでした';
+  });
+</script>
+</body>
+</html>

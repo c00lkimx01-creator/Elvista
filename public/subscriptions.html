@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elvista — 登録チャンネル</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <h2 class="section-title">登録チャンネル</h2>
+  <div id="results" class="grid"></div>
+</main>
+<script>
+  document.getElementById('nav').innerHTML = renderNav('subs');
+  function getSubs(){ try { return JSON.parse(localStorage.getItem('elvista_subs')||'[]'); } catch { return []; } }
+  const list = getSubs();
+  const root = document.getElementById('results');
+  root.innerHTML = list.length ? list.map(s => `
+    <div class="card" onclick="location.href='/search.html?q=${encodeURIComponent(s.author)}'">
+      <div class="meta"><div class="title">${escapeHtml(s.author)}</div><div class="author">登録チャンネル</div></div>
+    </div>`).join('') : '<div class="empty">まだ登録チャンネルはありません</div>';
+</script>
+</body>
+</html>

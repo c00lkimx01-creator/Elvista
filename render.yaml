@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: elvista
+    env: node
+    rootDir: elvista
+    buildCommand: npm install
+    startCommand: npm start
